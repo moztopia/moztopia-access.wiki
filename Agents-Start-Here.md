@@ -4,7 +4,7 @@ Read the owner's global/repository `AGENTS.md` and its applicable linked standar
 
 ## Project and boundaries
 
-Repository: [moztopia/moztopia-access](https://github.com/moztopia/moztopia-access). The linked owner-approved [Moztopia Access Project #49](https://github.com/orgs/moztopia/projects/49) governs code, tests and this wiki. Source major: 0. Initial unintegrated source version: 0.0.0. No release is authorized. `moztopia-notifications` is a structural/tooling reference, not a dependency or a source for Access domain behavior. No Spatie implementation or dependency is used.
+Repository: [moztopia/moztopia-access](https://github.com/moztopia/moztopia-access). The linked owner-approved [Moztopia Access Project #49](https://github.com/orgs/moztopia/projects/49) governs code, tests and this wiki. Source major: 0. Public release: 0.9.0 — Padlock, MIT licensed. The owner explicitly authorized the initial develop/main PR merges, publication and finished WIP cleanup; future releases still follow the owner’s normal controls. `moztopia-notifications` is a structural/tooling reference, not a dependency or a source for Access domain behavior. No Spatie implementation or dependency is used.
 
 Before work, verify repository/Project linkage in both directions and create/reuse a bounded issue. Complete issue type, labels, parent/dependencies, organization Priority, Size, human engineering Estimate and Planned week for selected work. Use Status `Backlog → Ready → In progress → Testing → Done`, plus Horizon. Do not mark incomplete acceptance Done.
 

@@ -2,7 +2,7 @@
 
 ## Installation and schema ownership
 
-Follow the [README installation sequence](https://github.com/moztopia/moztopia-access/blob/wip/0/1-access-package-foundation/README.md): configure the host user model, ensure its UUID table exists, publish migrations once, review and migrate. Package discovery registers only config/publication resources. No migrations run automatically and no consumer source files are modified.
+Follow the [README installation sequence](https://github.com/moztopia/moztopia-access/blob/main/README.md): configure the host user model, ensure its UUID table exists, publish migrations once, review and migrate. Package discovery registers only config/publication resources. No migrations run automatically and no consumer source files are modified.
 
 The user model and all package tables must share the default database connection. Supported storage is canonical UUID strings, not binary UUIDs, polymorphic users or multiple authentication models/guards. The configured user model must be an Eloquent authenticatable. Its primary-key column may have a custom name if the table and UUID type are compatible. Keep the model/table/key/connection configuration stable after installation; changes require an explicit migration plan.
 
@@ -28,10 +28,10 @@ No authentication, OAuth, OTP, invitations, nested teams, role inheritance, expl
 
 ## Upgrade and release control
 
-There is no published release yet. `VERSION` starts at `0.0.0`; the first accepted integration must prepare `0.0.1` and follow the owner's exact merge/tag controls. A WIP branch is for evaluation and is not a stable distribution contract. No Packagist registration, package publication, GitHub release or deployment is authorized by this implementation.
+The first public release is **0.9.0 — Padlock**, using numeric Git tag `0.9.0`. The owner authorized MIT licensing, PR integration to develop and main, GitHub release publication and Packagist distribution as `moztopia/access`. Packagist should retain only the latest `0.9.x` release plus `dev-main` and `dev-develop`; finished WIP branches are removed after their exact commits are preserved. Future release operations still require the owning project's controls. Sponsorship follows the Notifications model: [Buy Me a Coffee](https://buymeacoffee.com/mozrin).
 
 Before upgrading a future release, read its changelog, verify PHP/Laravel/database compatibility, back up the package tables and test in a separate host. Do not republish an already-installed create migration under a new timestamp. New schema changes must arrive through separate forward migrations, with rollback consequences documented. Do not drop/recreate production authorization tables as an upgrade strategy.
 
 ## Licensing
 
-Copyright © 2026 Moztopia. The owner has not selected a license for this package. No license is copied from the Notifications reference and no redistribution permission is granted by this documentation. Composer intentionally omits a license declaration and warns during validation. Strict Composer validation cannot be fully green until the owner authorizes a license. License selection and public distribution remain pending decisions; do not treat an accessible repository as a license grant.
+Copyright © 2026 Moztopia. This package is released under the owner-approved [MIT License](https://github.com/moztopia/moztopia-access/blob/main/LICENSE), matching the Notifications licensing model. The earlier missing-license validation warning is resolved.
