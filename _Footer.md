@@ -1,0 +1,1 @@
+Copyright © 2026 Moztopia · [Source](https://github.com/moztopia/moztopia-access) · [Licensing status](Operations-and-Upgrades#licensing) · [Security](https://github.com/moztopia/moztopia-access/blob/wip/0/1-access-package-foundation/.github/SECURITY.md)

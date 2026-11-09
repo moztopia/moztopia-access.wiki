@@ -1,0 +1,11 @@
+- [Home](Home)
+- [Agents Start Here](Agents-Start-Here)
+- [Architecture and schema](Architecture-and-Schema)
+- [PHP API](Public-PHP-API)
+- [Authorized integration](Authorized-Integration)
+- [Global and team semantics](Global-versus-Team-Access)
+- [Testing and compatibility](Testing-and-Compatibility)
+- [Operations and upgrades](Operations-and-Upgrades)
+
+- [API naming decision](API-Naming)
+- [Capability review](Capability-Review)
