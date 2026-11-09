@@ -28,7 +28,7 @@ No authentication, OAuth, OTP, invitations, nested teams, role inheritance, expl
 
 ## Upgrade and release control
 
-The first public release is **0.9.0 — Padlock**, using numeric Git tag `0.9.0`. The owner authorized MIT licensing, PR integration to develop and main, GitHub release publication and Packagist distribution as `moztopia/access`. Packagist should retain only the latest `0.9.x` release plus `dev-main` and `dev-develop`; finished WIP branches are removed after their exact commits are preserved. Future release operations still require the owning project's controls. Sponsorship follows the Notifications model: [Buy Me a Coffee](https://buymeacoffee.com/mozrin).
+The first public release was **0.9.0 — Padlock**. The current branding update is **0.9.1 — Padlock**, using numeric Git tag `0.9.1`; the original `0.9.0` Git tag remains immutable. The owner authorized MIT licensing, PR integration to develop and main, GitHub release publication and Packagist distribution as `moztopia/access`. Packagist should retain only the latest `0.9.x` release plus `dev-main` and `dev-develop`; finished WIP branches are removed after their exact commits are preserved. Future release operations still require the owning project's controls. Sponsorship follows the Notifications model: [Buy Me a Coffee](https://buymeacoffee.com/mozrin).
 
 Before upgrading a future release, read its changelog, verify PHP/Laravel/database compatibility, back up the package tables and test in a separate host. Do not republish an already-installed create migration under a new timestamp. New schema changes must arrive through separate forward migrations, with rollback consequences documented. Do not drop/recreate production authorization tables as an upgrade strategy.
 
