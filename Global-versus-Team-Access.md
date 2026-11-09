@@ -26,7 +26,7 @@ $user->hasPermission('documents.edit', team: $teamB); // false
 
 $user->assignPermission('documents.edit');
 $user->hasPermission('documents.edit', team: $teamB); // true via global grant
-$access->removeMember($teamB, $user);
+$user->revokeTeam($teamB);
 $user->hasPermission('documents.edit', team: $teamB); // false; no membership
 $user->hasPermission('documents.edit');               // true; global remains
 ```

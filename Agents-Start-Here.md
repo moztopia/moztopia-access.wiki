@@ -14,7 +14,7 @@ Implement on `wip/{major}/{issue-number}-{slug}`. Use `develop` as the major-zer
 
 Read [scope semantics](Global-versus-Team-Access), [the API](Public-PHP-API) and [concurrency boundaries](Architecture-and-Schema) before changes. Preserve explicit scope, UUIDv7 entity keys, no implicit admin powers, no current-team state, fresh database checks and membership cleanup. Trusted PHP methods target a user; the host authorizes the actor separately. No automatic Gate callbacks may override host policies.
 
-Prefer `assignRole`, `assignPermission` and `assignTeam` in new examples. Preserve the supported aliases documented in [API Naming](API-Naming), with one underlying implementation and identical scope/security rules. Team lookup names are application-defined and unique; no example name is a package convention.
+Prefer `assignRole`, `assignPermission` and `assignTeam`, paired with `revokeRole`, `revokePermission` and `revokeTeam`, in new examples. Follow [API Naming](API-Naming): one explicit mutation vocabulary, no aliases or compatibility bridges. Package traits must live in `src/Traits/` with the corresponding namespace. Team lookup names are application-defined and unique; no example name is a package convention.
 
 Use strict PHP, PSR-4, Pest/Testbench and Pint. Keep DocBlocks with summaries and a blank line following the closing delimiter. Use native Laravel facilities and minimal dependencies. Do not add an application, a generic repository layer, role inheritance, deny rules, invitations, nested teams or caching without an approved scope change and tests.
 

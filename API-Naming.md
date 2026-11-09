@@ -1,38 +1,37 @@
 # API Naming Decision
 
-Recorded 9 November 2026, from the owner's explicit direction during initial package implementation. Applies locally to Moztopia Access; it is not a global naming rule for other applications.
+Final owner decision, 9 November 2026. Applies locally to Moztopia Access.
 
-## Preferred vocabulary
-
-Use `assignRole()`, `assignPermission()` and `assignTeam()` as the primary commands in documentation, examples and new integrations:
+## One explicit vocabulary
 
 ```php
 $user->assignRole('editor');
 $user->assignPermission('documents.edit', team: 'editorial');
 $user->assignTeam('editorial');
+
+$user->revokeRole('editor', team: 'editorial');
+$user->revokePermission('documents.edit', team: 'editorial');
+$user->revokeTeam('editorial');
 ```
 
-These identify the target user. Every command is a trusted server-side mutation; the host separately authorizes the acting user. Assigning a team means adding membership only. Teams must exist beforehand, and membership must exist before assigning scoped roles or permissions.
+These are the user mutation commands. Checks remain `hasRole`, `hasPermission` and `hasTeam`; `teams()` is the queryable relationship. There are no alternate mutation names, fluent builders or compatibility bridges. Explicit names make code easier to read, including for readers using English as an additional language. With AI-assisted code migration available, matching another package's command spellings does not justify expanding this public API.
 
-## Supported flexibility
+An earlier proposal to retain grant/give/allow aliases was explicitly superseded by the owner before any package release. Those methods have been removed rather than deprecated. Existing evaluation code must use the explicit assign commands. No root-namespace trait shim is supplied either: import `Moztopia\Access\Traits\HasAccess`, now located at `src/Traits/HasAccess.php` under the mandated Laravel package trait-folder standard.
 
-Allow users to choose familiar spellings and transition existing code without changing semantics:
+## Mutation semantics
 
-- `grantRole()` is an alias of `assignRole()`.
-- `grantPermission()`, `givePermission()` and `allow()` are aliases of `assignPermission()`.
+The receiver identifies the target user, never the acting user. The host must authorize management actors separately. Assigning a team adds membership only; it neither creates an unknown team nor grants permissions. Scoped role/permission assignments require membership.
 
-The original `grantRole`/`grantPermission` contract remains compatible. These are supported aliases, not deprecated methods or separate implementations. Every spelling uses identical scope, definition validation, membership enforcement, UUID relationships, concurrency protection and `void` return behavior. Mixing spellings cannot create duplicate grants. No alias bypasses authorization or membership rules.
+`revokeTeam()` removes membership and permanently removes that membership's scoped assignments. It preserves the team, global grants and other-team grants. Repeating it for absent membership is safe; an unknown team fails clearly. Rejoining does not restore removed assignments. Team deletion remains the separate administrative `deleteTeam()` operation.
 
-`allow()` is a pleasant short verb, but may be ambiguous for readers—particularly readers using English as an additional language. It can sound like a boolean authorization decision. The explicit `assignPermission()` is therefore our documented preference; `hasPermission()` remains the check. We offer flexibility without changing which vocabulary the package teaches first.
+`revokeRole` and `revokePermission` affect only their explicit assignment scope. Revoking a direct permission does not deny access still inherited through a role.
 
-No fluent builder, broad alias catalogue, automatic role creation or second authorization framework is introduced. `revokeRole` and `revokePermission` remove only their explicit assignment scope. Do not interpret permission revocation as an explicit deny.
-
-## Team names and objects
+## Explicit team identity
 
 ```php
 $team = $access->createTeam('editorial', displayName: 'Editorial');
 $user->assignTeam('editorial');
-$user->assignTeam($team); // Equivalent membership operation.
+$user->assignTeam($team);
 ```
 
-Names in examples are illustrative, never built-in package conventions. Each host defines its own unique stable team names. Display labels can change independently. The same name-or-model vocabulary works across membership management, scoped assignments and checks. A string means an exact team lookup name, not a display label, wildcard or UUID overload. Unknown named teams fail during mutation and fail closed during checks; they are never created implicitly.
+Names in examples are illustrative. Applications define their own unique stable lookup names. Display labels may change independently. Membership management, scoped assignments and checks accept an existing team model or its exact lookup name. Strings are not display labels, wildcards or overloaded UUIDs. Unknown named teams fail during mutation and fail closed during checks; no team is created implicitly.

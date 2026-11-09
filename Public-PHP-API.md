@@ -4,18 +4,18 @@ Imports used below:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
-use Moztopia\Access\HasAccess;
+use Moztopia\Access\Traits\HasAccess;
 use Moztopia\Access\Models\AccessPermission;
 use Moztopia\Access\Models\AccessRole;
 use Moztopia\Access\Models\AccessTeam;
 use Moztopia\Access\Services\AccessService;
 ```
 
-## Preferred commands and aliases
+## Assignment and revocation vocabulary
 
-Prefer `assignRole()`, `assignPermission()` and `assignTeam()` in new code, documentation and examples. The original `grantRole()` is a supported alias of `assignRole()`. `grantPermission()`, `givePermission()` and `allow()` are supported aliases of `assignPermission()`. They delegate to one implementation with identical validation, scope, membership rules, idempotency and return type. They are not deprecated. `allow()` is a direct-permission mutation, never an authorization decision or an implicit bypass. See the [recorded naming decision](API-Naming).
+The user mutation API is `assignRole()`, `assignPermission()`, `assignTeam()`, `revokeRole()`, `revokePermission()` and `revokeTeam()`. There are no alternate mutation spellings. See the [recorded naming decision](API-Naming).
 
-`assignTeam()` adds membership only through the same service rules as `addMember()`. It never assigns roles, grants permissions or creates an unknown team. A team parameter accepts an existing `AccessTeam` object or its exact stable name, never an arbitrary display label or an overloaded UUID string.
+`assignTeam()` adds membership only through the same service rules as `addMember()`. `revokeTeam()` delegates to `removeMember()`: it removes membership and its scoped assignments, preserves the team and unrelated grants, and is a safe no-op for absent membership. An unknown team still fails clearly. It never assigns roles, grants permissions or creates an unknown team. A team parameter accepts an existing `AccessTeam` object or its exact stable name, never an arbitrary display label or an overloaded UUID string.
 
 ## User trait
 
@@ -29,17 +29,9 @@ $user->assignPermission(string $name, AccessTeam|string|null $team = null): void
 $user->revokePermission(string $name, AccessTeam|string|null $team = null): void;
 $user->hasPermission(string $name, AccessTeam|string|null $team = null): bool;
 $user->assignTeam(AccessTeam|string $team): void;
+$user->revokeTeam(AccessTeam|string $team): void;
 $user->hasTeam(AccessTeam|string $team): bool;
 $user->teams(): BelongsToMany;
-```
-
-Supported user aliases:
-
-```php
-$user->grantRole(string $name, AccessTeam|string|null $team = null): void;
-$user->grantPermission(string $name, AccessTeam|string|null $team = null): void;
-$user->givePermission(string $name, AccessTeam|string|null $team = null): void;
-$user->allow(string $name, AccessTeam|string|null $team = null): void;
 ```
 
 These are signature descriptions; omit the parameter types and return annotations when making actual calls. `teams()` is a native Eloquent relationship: `$user->teams()->paginate(25)` performs a fresh query. Loaded `$user->teams` collections follow normal Eloquent caching and are not used by Access checks. Do not mutate membership through relationship attachment APIs; use the service to preserve locking and validation.
@@ -78,15 +70,13 @@ Adding an existing member is idempotent; removing an absent member is safe. Remo
 
 Inspection methods return collections ordered by `name`: roles contain `AccessRole` models; effective permissions contain distinct `AccessPermission` models. They apply precisely the same scope semantics as boolean checks. Invalid scope handles return empty collections. They do not return provenance, introduce a second authorization framework or imply actor authorization.
 
-The service exposes targeted user assignment/check operations; its original grant spellings remain aliases:
+The service exposes targeted user assignment/check operations:
 
 ```php
 $access->assignRole(Model $user, string $name, AccessTeam|string|null $team = null): void;
-$access->grantRole(Model $user, string $name, AccessTeam|string|null $team = null): void;
 $access->revokeRole(Model $user, string $name, AccessTeam|string|null $team = null): void;
 $access->hasRole(Model $user, string $name, AccessTeam|string|null $team = null): bool;
 $access->assignPermission(Model $user, string $name, AccessTeam|string|null $team = null): void;
-$access->grantPermission(Model $user, string $name, AccessTeam|string|null $team = null): void;
 $access->revokePermission(Model $user, string $name, AccessTeam|string|null $team = null): void;
 $access->hasPermission(Model $user, string $name, AccessTeam|string|null $team = null): bool;
 $access->hasTeam(Model $user, AccessTeam|string $team): bool;
